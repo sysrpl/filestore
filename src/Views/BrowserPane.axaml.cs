@@ -160,7 +160,9 @@ public partial class BrowserPane : UserControl
                 _back.Push(_currentPath);
             _currentPath = target;
 
-            FileGrid.ItemsSource = items.Order(BrowserItemComparer.ByName).ToList();
+            // Navigation and Refresh both reset any manual column sort.
+            FileGrid.ItemsSource = items.Order(BrowserItemComparer.PaneDefault).ToList();
+            FileGrid.CollectionView?.SortDescriptions.Clear();
             ShowMessage(items.Count == 0 ? "This folder is empty." : null);
             SetFooter(items.Count == 1 ? "1 item" : $"{items.Count} items", isError: false);
             _ = LoadDetailsAsync(items, cts.Token);

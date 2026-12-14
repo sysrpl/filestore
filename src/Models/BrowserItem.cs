@@ -129,6 +129,9 @@ public sealed class BrowserItem : INotifyPropertyChanged
 /// </summary>
 public sealed class BrowserItemComparer : IComparer, IComparer<BrowserItem>
 {
+    // Containers use the name fallback. Files with equal or missing dates also sort by name.
+    public static readonly BrowserItemComparer PaneDefault = new((a, b) =>
+        a.IsContainer ? 0 : Nullable.Compare(b.Modified, a.Modified));
     public static readonly BrowserItemComparer ByName = new((a, b) => 0);
     public static readonly BrowserItemComparer BySize = new((a, b) => Nullable.Compare(a.Size, b.Size));
     public static readonly BrowserItemComparer ByModified = new((a, b) => Nullable.Compare(a.Modified, b.Modified));
